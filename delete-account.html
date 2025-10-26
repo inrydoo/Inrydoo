@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete My Account | Inrydoo</title>
+  <style>
+    /* === GLOBAL STYLES === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #ff4b5c;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #e4e4e4;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 20px;
+      font-size: 1rem;
+      outline: none;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #ff4b5c;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #ff1e3c;
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      font-size: 0.8rem;
+      color: #aaa;
+      margin-top: 20px;
+    }
+
+    /* === MODAL STYLES === */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .modal {
+      background: #1f1f2f;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      animation: popIn 0.4s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal h2 {
+      color: #ff4b5c;
+      margin-bottom: 10px;
+    }
+
+    .modal p {
+      color: #ddd;
+      margin-bottom: 25px;
+    }
+
+    .modal button {
+      width: 45%;
+      margin: 0 5px;
+      border-radius: 8px;
+    }
+
+    .cancel-btn {
+      background: #3a3a5e;
+    }
+
+    .cancel-btn:hover {
+      background: #4b4b6d;
+    }
+
+    .success-message {
+      color: #32cd32;
+      font-weight: 600;
+      margin-top: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Delete Your Account</h1>
+    <p>
+      We're sorry to see you go. Please confirm your email address to proceed
+      with deleting your Inrydoo account permanently. This action <b>cannot be undone</b>.
+    </p>
+    <input type="email" id="email" placeholder="Enter your email" required />
+    <button id="deleteBtn">Delete My Account</button>
+    <p class="success-message" id="successMsg">Your account has been deleted successfully.</p>
+    <p class="footer">© 2025 Inrydoo. All rights reserved.</p>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h2>Are you sure?</h2>
+      <p>
+        Once deleted, all your data and preferences will be lost permanently.
+      </p>
+      <button class="cancel-btn" id="cancelBtn">Cancel</button>
+      <button id="confirmDeleteBtn">Yes, Delete</button>
+    </div>
+  </div>
+
+  <script>
+    const deleteBtn = document.getElementById("deleteBtn");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+    const successMsg = document.getElementById("successMsg");
+    const emailInput = document.getElementById("email");
+
+    deleteBtn.addEventListener("click", () => {
+      if (!emailInput.value.trim()) {
+        alert("Please enter your email address.");
+        return;
+      }
+      modalOverlay.style.display = "flex";
+    });
+
+    cancelBtn.addEventListener("click", () => {
+      modalOverlay.style.display = "none";
+    });
+
+    confirmDeleteBtn.addEventListener("click", () => {
+      modalOverlay.style.display = "none";
+      successMsg.style.display = "block";
+      emailInput.value = "";
+      deleteBtn.disabled = true;
+      deleteBtn.style.background = "#555";
+      deleteBtn.textContent = "Account Deleted";
+      // Here you can add your API call for actual account deletion.
+      console.log("Account deletion confirmed for:", emailInput.value);
+    });
+  </script>
+</body>
+</html>
